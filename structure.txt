@@ -1,0 +1,74 @@
+backend/
+├── 📁 app/                 # قلب التطبيق
+│   ├── 📁 api/            # نقاط final API
+│   ├── 📁 core/           # إعدادات وإعداد أساسية
+│   ├── 📁 models/         # نماذج قاعدة البيانات
+│   ├── 📁 schemas/        # Pydantic schemas للتحقق
+│   ├── 📁 services/       # منطق الأعمال
+│   ├── 📁 repositories/   # وصول للبيانات (Data Access)
+│   ├── 📁 utils/          # أدوات مساعدة
+│   └── 📁 middleware/     # وسيط مخصص
+├── 📁 tests/              # الاختبارات
+├── 📁 migrations/         # تحديثات قاعدة البيانات
+├── 📁 scripts/            # سكريبتات مساعدة
+├── requirements.txt       # المكتبات
+├── requirements-dev.txt  # مكتبات التطوير
+├── .env.example          # مثال لمتغيرات البيئة
+├── .env                  # متغيرات البيئة الفعلية
+├── config.py             # إعدادات التطبيق
+├── main.py               # نقطة الدخول
+└── Dockerfile           # لتطبيقات Docker
+
+
+api/
+├── __init__.py
+├── endpoints/           # نقاط final مفصولة حسب domain
+│   ├── auth.py
+│   ├── users.py
+│   ├── products.py
+│   └── orders.py
+└── dependencies.py     # اعتماديات FastAPI
+
+
+
+backend/
+│
+├── app/
+│   ├── core/
+│   │   ├── config.py
+│   │   └── security.py
+│   │
+│   ├── api/
+│   │   ├── v1/
+│   │   │   ├── routes/
+│   │   │   │   ├── users.py
+│   │   │   │   ├── auth.py
+│   │   │   │   └── items.py
+│   │   │   └── api_router.py
+│   │
+│   ├── db/
+│   │   ├── base.py
+│   │   ├── session.py
+│   │   └── models/
+│   │       └── user.py
+│   │
+│   ├── schemas/
+│   │   ├── user.py
+│   │   └── item.py
+│   │
+│   ├── services/
+│   │   ├── auth_service.py
+│   │   └── user_service.py
+│   │
+│   ├── utils/
+│   │   ├── hashing.py
+│   │   └── jwt_handler.py
+│   │
+│   ├── main.py
+│   └── __init__.py
+│
+├── tests/
+│   └── test_users.py
+│
+├── requirements.txt
+└── README.md
